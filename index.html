@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ritej's Birthday World 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:ital,wght@0,300;0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════
+   DESIGN TOKENS
+   Aesthetic: Dreamy Y2K scrapbook —
+   hot pink + cream + shimmer gold,
+   sticker-layered maximalism
+═══════════════════════════════ */
+:root {
+  --hot:   #ff3d78;
+  --candy: #ff85ab;
+  --blush: #ffc2d4;
+  --petal: #ffe8f1;
+  --cream: #fff8fc;
+  --gold:  #ffe066;
+  --lilac: #e8d5ff;
+  --mint:  #c8f7ea;
+  --deep:  #3d0024;
+  --ink:   #5a1035;
+  --white: #ffffff;
+  --r: 28px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ctext y='24' font-size='22'%3E🎀%3C/text%3E%3C/svg%3E") 10 10,auto;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4;
+}
+
+/* ─── CANDY STRIPE LOADER ─── */
+#loader{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--hot);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+#loader img{width:140px;animation:loaderSpin 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 30px rgba(255,255,255,.5))}
+#loader p{color:white;font-size:1.3rem;font-weight:800;letter-spacing:.1em;animation:blink .8s step-end infinite}
+@keyframes loaderSpin{from{transform:scale(.9) rotate(-5deg)}to{transform:scale(1.08) rotate(5deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ─── STAR CANVAS ─── */
+#starfield{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* ─── GLOBAL SECTIONS ─── */
+section,div.band{position:relative;z-index:1}
+
+/* ════════════════════════════
+   1. HERO
+════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:5rem 6% 5rem 8%;
+  gap:2rem;
+  background:
+    radial-gradient(ellipse 70% 70% at 80% 10%, #ffd6e8 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, #ffe8f4 0%, transparent 55%),
+    linear-gradient(150deg, #fff0f8 0%, #ffe4ef 60%, #fff 100%);
+  overflow:hidden;
+}
+
+/* diagonal stripe ribbon */
+.hero::before{
+  content:'';position:absolute;top:0;right:0;
+  width:48%;height:100%;
+  background:repeating-linear-gradient(
+    -45deg,
+    rgba(255,133,171,.07) 0, rgba(255,133,171,.07) 12px,
+    transparent 12px, transparent 24px
+  );
+  pointer-events:none;
+}
+
+.hero-left{position:relative;z-index:2}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--hot);color:white;
+  font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  padding:.4rem 1.1rem;border-radius:99px;
+  margin-bottom:1.5rem;
+  box-shadow:0 4px 20px rgba(255,61,120,.35);
+  animation:slideDown .7s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+
+.hero h1{
+  font-family:'Pacifico',cursive;
+  font-size:clamp(3.2rem,7vw,6.5rem);
+  line-height:1.08;
+  color:var(--deep);
+  animation:riseUp .9s cubic-bezier(.22,1,.36,1) .1s both;
+}
+@keyframes riseUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+.hero h1 .name{
+  display:block;
+  background:linear-gradient(120deg, var(--hot), #ff7eb3, var(--hot));
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shine 3s linear infinite;
+}
+@keyframes shine{to{background-position:200% center}}
+
+.hero-desc{
+  margin-top:1.4rem;
+  font-size:1.1rem;font-weight:600;color:var(--ink);opacity:.75;
+  line-height:1.7;max-width:400px;
+  animation:riseUp .9s cubic-bezier(.22,1,.36,1) .25s both;
+}
+
+.hero-badges{
+  display:flex;flex-wrap:wrap;gap:.65rem;
+  margin-top:1.8rem;
+  animation:riseUp .9s cubic-bezier(.22,1,.36,1) .4s both;
+}
+.badge{
+  padding:.45rem 1.1rem;border-radius:99px;
+  font-size:.82rem;font-weight:800;letter-spacing:.04em;
+  border:2px solid;
+  transition:transform .2s,box-shadow .2s;
+  cursor:default;
+}
+.badge:hover{transform:translateY(-3px) scale(1.07)}
+.badge.pink{background:var(--petal);border-color:var(--candy);color:var(--hot)}
+.badge.gold{background:#fff8dc;border-color:#ffd000;color:#8a6500}
+.badge.lilac{background:#f5eeff;border-color:#c8aaff;color:#6020c0}
+.badge.mint{background:#eafff8;border-color:#7de8c8;color:#0a6b50}
+
+.hero-right{
+  position:relative;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* sticker stack */
+.sticker-stack{position:relative;width:420px;height:460px}
+.sticker-stack img{
+  position:absolute;object-fit:contain;
+  filter:drop-shadow(0 12px 32px rgba(255,61,120,.22));
+  transition:transform .3s ease;
+}
+.sticker-stack img:hover{transform:scale(1.08) rotate(3deg) !important}
+.ss-main {width:280px;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;animation:heroKittyBob 4s ease-in-out infinite}
+.ss-tl   {width:130px;top:0;left:0;transform:rotate(-18deg);z-index:3;animation:floatA 5s ease-in-out infinite}
+.ss-tr   {width:110px;top:10px;right:10px;transform:rotate(14deg);z-index:3;animation:floatB 4.5s ease-in-out infinite}
+.ss-bl   {width:115px;bottom:20px;left:15px;transform:rotate(10deg);z-index:3;animation:floatC 5.5s ease-in-out infinite}
+.ss-br   {width:120px;bottom:10px;right:5px;transform:rotate(-12deg);z-index:4;animation:floatA 4s ease-in-out .5s infinite}
+.ss-mid  {width:90px;top:30%;right:-10px;transform:rotate(20deg);z-index:2;animation:floatB 6s ease-in-out 1s infinite}
+
+@keyframes heroKittyBob{0%,100%{transform:translate(-50%,-50%) translateY(0) scale(1)}50%{transform:translate(-50%,-50%) translateY(-18px) scale(1.03)}}
+@keyframes floatA{0%,100%{transform:rotate(-18deg) translateY(0)}50%{transform:rotate(-14deg) translateY(-12px)}}
+@keyframes floatB{0%,100%{transform:rotate(14deg) translateY(0)}50%{transform:rotate(18deg) translateY(-10px)}}
+@keyframes floatC{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(6deg) translateY(-14px)}}
+
+/* ════════════════════════════
+   MARQUEE TICKER
+════════════════════════════ */
+.ticker{
+  background:var(--hot);
+  padding:.6rem 0;overflow:hidden;
+  white-space:nowrap;position:relative;z-index:2;
+  border-top:3px solid var(--deep);border-bottom:3px solid var(--deep);
+}
+.ticker-inner{
+  display:inline-block;
+  animation:ticker 22s linear infinite;
+}
+.ticker span{
+  color:white;font-size:.88rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:0 2rem;
+}
+.ticker span::after{content:'🎀';margin-left:2rem}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ════════════════════════════
+   2. MEMORY JAR SECTION
+════════════════════════════ */
+.jar-section{
+  padding:7rem 5% 7rem;
+  background:linear-gradient(160deg, #fff8fc 0%, #fff0f8 40%, #f8f0ff 100%);
+}
+.jar-section .sh{text-align:center;margin-bottom:4rem}
+.sh h2{font-family:'Pacifico',cursive;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--deep)}
+.sh h2 em{color:var(--hot);font-style:normal}
+.sh p{margin-top:.6rem;font-size:1rem;font-weight:600;opacity:.6;color:var(--ink)}
+
+/* memory jar clickable cards */
+.jar-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+  gap:1.5rem;max-width:980px;margin:0 auto;
+}
+
+.memory-card{
+  background:white;border-radius:24px;
+  padding:2rem 1.5rem;
+  border:2.5px solid var(--petal);
+  box-shadow:0 6px 0 var(--blush), 0 10px 30px rgba(255,61,120,.07);
+  cursor:pointer;
+  transition:transform .25s, box-shadow .25s;
+  position:relative;overflow:hidden;
+}
+.memory-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,214,228,.4) 0%,transparent 55%);
+  pointer-events:none;
+}
+.memory-card:hover{
+  transform:translateY(-8px) rotate(-1.5deg);
+  box-shadow:0 4px 0 var(--hot), 0 20px 50px rgba(255,61,120,.15);
+}
+.memory-card.flipped .mc-front{opacity:0;transform:rotateY(90deg)}
+.memory-card.flipped .mc-back{opacity:1;transform:rotateY(0deg)}
+
+.mc-front,.mc-back{transition:all .35s ease}
+.mc-back{position:absolute;inset:0;padding:2rem 1.5rem;
+  background:linear-gradient(135deg,var(--hot),#ff7eb3);
+  border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;
+  opacity:0;transform:rotateY(-90deg);
+  color:white;font-size:.92rem;font-weight:600;line-height:1.7}
+
+.mc-icon{font-size:2.4rem;margin-bottom:.8rem}
+.mc-title{font-size:1rem;font-weight:800;color:var(--deep);margin-bottom:.4rem}
+.mc-text{font-size:.88rem;color:var(--ink);opacity:.7;line-height:1.6}
+.mc-hint{
+  font-size:.72rem;font-weight:700;color:var(--candy);
+  text-transform:uppercase;letter-spacing:.08em;
+  margin-top:1rem;display:flex;align-items:center;gap:.3rem;
+}
+
+/* ════════════════════════════
+   3. STICKER WALL (MASONRY)
+════════════════════════════ */
+.wall-section{
+  padding:7rem 5%;
+  background:var(--hot);
+  position:relative;overflow:hidden;
+}
+.wall-section::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,
+    transparent 1px,transparent 28px
+  );
+}
+.wall-section .sh h2{color:white}
+.wall-section .sh p{color:rgba(255,255,255,.75);opacity:1}
+
+.masonry{
+  column-count:4;column-gap:1.2rem;max-width:1000px;margin:0 auto;
+}
+.masonry-item{
+  break-inside:avoid;margin-bottom:1.2rem;
+  background:white;border-radius:20px;overflow:hidden;
+  padding:1.2rem;
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s;
+}
+.masonry-item:hover{transform:scale(1.04) rotate(-1deg)}
+.masonry-item img{width:100%;object-fit:contain;max-height:200px;filter:drop-shadow(0 4px 12px rgba(255,61,120,.15))}
+
+@media(max-width:760px){.masonry{column-count:2}}
+@media(max-width:480px){.masonry{column-count:2}}
+
+/* ════════════════════════════
+   4. LOVE COUNTER INTERACTIVE
+════════════════════════════ */
+.counter-section{
+  padding:7rem 5%;
+  background:linear-gradient(160deg,#fff0f8,#fae8ff 50%,#e8fff6);
+}
+.counter-inner{max-width:800px;margin:0 auto;text-align:center}
+
+.big-counter{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  margin:3rem 0;
+}
+.c-box{
+  background:white;border-radius:24px;padding:2rem 1.8rem;
+  border:3px solid var(--petal);
+  box-shadow:0 8px 0 var(--blush), 0 12px 40px rgba(255,61,120,.08);
+  min-width:140px;flex:1;
+  transition:transform .2s;
+}
+.c-box:hover{transform:translateY(-6px)}
+.c-num{
+  font-family:'Pacifico',cursive;
+  font-size:3rem;color:var(--hot);
+  display:block;
+  transition:transform .15s;
+}
+.c-num.bump{animation:numBump .2s ease}
+@keyframes numBump{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.c-label{font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.55;margin-top:.3rem}
+
+.love-btn{
+  background:linear-gradient(135deg,var(--hot),#ff7eb3);
+  color:white;border:none;border-radius:99px;
+  padding:1rem 2.8rem;font-size:1.1rem;font-weight:800;
+  cursor:pointer;
+  box-shadow:0 6px 24px rgba(255,61,120,.4), 0 3px 0 #cc1f5a;
+  transition:transform .15s, box-shadow .15s;
+  font-family:inherit;letter-spacing:.04em;
+  display:inline-flex;align-items:center;gap:.6rem;
+  position:relative;overflow:hidden;
+}
+.love-btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);
+}
+.love-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 36px rgba(255,61,120,.5),0 3px 0 #cc1f5a}
+.love-btn:active{transform:translateY(1px);box-shadow:0 2px 12px rgba(255,61,120,.3),0 1px 0 #cc1f5a}
+.btn-emoji{font-size:1.4rem;animation:spinHeart 3s ease-in-out infinite}
+@keyframes spinHeart{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+
+/* ════════════════════════════
+   5. PHOTO POLAROID GALLERY
+════════════════════════════ */
+.polaroid-section{
+  padding:7rem 5%;
+  background:white;
+}
+.polaroid-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;
+  max-width:1000px;margin:0 auto;
+}
+.polaroid{
+  background:white;
+  padding:1rem 1rem .5rem;
+  border-radius:4px;
+  box-shadow:0 8px 32px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+  display:flex;flex-direction:column;align-items:center;
+  transition:transform .3s ease,box-shadow .3s;
+  position:relative;
+}
+.polaroid:hover{
+  transform:translateY(-12px) scale(1.04);
+  box-shadow:0 24px 56px rgba(255,61,120,.2);
+  z-index:5;
+}
+.pol-img{
+  width:170px;height:170px;object-fit:contain;display:block;
+  background:var(--petal);border-radius:2px;
+}
+.pol-tape{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  width:50px;height:22px;
+  background:rgba(255,214,0,.65);border-radius:2px;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+.pol-label{
+  margin-top:.8rem;
+  font-family:'Pacifico',cursive;
+  font-size:.85rem;color:var(--ink);
+  text-align:center;opacity:.7;
+  padding-bottom:.4rem;
+}
+
+/* scattered rotations */
+.polaroid:nth-child(1){transform:rotate(-6deg)}
+.polaroid:nth-child(2){transform:rotate(3deg)}
+.polaroid:nth-child(3){transform:rotate(-2deg)}
+.polaroid:nth-child(4){transform:rotate(5deg)}
+.polaroid:nth-child(5){transform:rotate(-4deg)}
+.polaroid:nth-child(6){transform:rotate(2deg)}
+
+.polaroid:nth-child(1):hover{transform:rotate(-6deg) translateY(-12px) scale(1.04)}
+.polaroid:nth-child(2):hover{transform:rotate(3deg) translateY(-12px) scale(1.04)}
+.polaroid:nth-child(3):hover{transform:rotate(-2deg) translateY(-12px) scale(1.04)}
+.polaroid:nth-child(4):hover{transform:rotate(5deg) translateY(-12px) scale(1.04)}
+.polaroid:nth-child(5):hover{transform:rotate(-4deg) translateY(-12px) scale(1.04)}
+.polaroid:nth-child(6):hover{transform:rotate(2deg) translateY(-12px) scale(1.04)}
+
+/* ════════════════════════════
+   6. WISH PICKER GAME
+════════════════════════════ */
+.wish-section{
+  padding:7rem 5%;
+  background:linear-gradient(135deg,#fff8e1 0%,var(--petal) 50%,#e8f0ff 100%);
+}
+.wish-inner{max-width:680px;margin:0 auto;text-align:center}
+
+.scratch-box{
+  margin:2.5rem auto;
+  width:300px;height:220px;
+  position:relative;border-radius:20px;overflow:hidden;
+  box-shadow:0 12px 40px rgba(255,61,120,.2);cursor:crosshair;
+}
+.scratch-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;text-align:center;line-height:1.4;padding:1.5rem;
+  background:linear-gradient(135deg,var(--gold),#ffec80);
+  color:var(--deep);font-family:'Pacifico',cursive;font-size:1.4rem;
+  pointer-events:none;z-index:0;
+}
+#scratchCanvas{position:absolute;inset:0;z-index:2}
+.scratch-hint{font-size:.8rem;font-weight:700;color:var(--hot);letter-spacing:.06em;margin-top:.8rem;text-transform:uppercase;animation:blink .9s step-end infinite}
+
+/* ════════════════════════════
+   7. THE LETTER
+════════════════════════════ */
+.letter-section{
+  padding:8rem 5%;
+  background:linear-gradient(170deg,#fff0f8 0%,#fff8fc 100%);
+}
+.letter-wrap{
+  max-width:750px;margin:0 auto;
+  position:relative;
+}
+
+/* decorative stickers floating around letter */
+.letter-deco{
+  position:absolute;object-fit:contain;
+  filter:drop-shadow(0 6px 16px rgba(255,61,120,.18));
+  pointer-events:none;animation:floatA 5s ease-in-out infinite;
+}
+.ld1{width:100px;top:-50px;left:-55px;animation-duration:4.5s}
+.ld2{width:85px;top:-40px;right:-45px;transform:rotate(22deg);animation-duration:5.2s;animation-delay:.7s}
+.ld3{width:90px;bottom:-45px;left:-40px;transform:rotate(-15deg);animation-duration:4.8s;animation-delay:1.2s}
+.ld4{width:95px;bottom:-50px;right:-50px;transform:rotate(18deg);animation-duration:5.8s;animation-delay:.3s}
+
+.letter-paper{
+  background:white;
+  border-radius:32px;
+  padding:4rem;
+  box-shadow:
+    0 0 0 4px var(--petal),
+    0 0 0 8px white,
+    0 0 0 10px var(--blush),
+    0 24px 80px rgba(255,61,120,.1);
+  position:relative;overflow:hidden;
+}
+
+/* striped top border */
+.letter-paper::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:14px;
+  background:repeating-linear-gradient(90deg,
+    var(--hot) 0,var(--hot) 18px,
+    var(--gold) 18px,var(--gold) 36px,
+    var(--blush) 36px,var(--blush) 54px,
+    var(--lilac) 54px,var(--lilac) 72px
+  );
+}
+
+/* ruled lines bg */
+.letter-paper::after{
+  content:'';position:absolute;inset:14px 0 0;
+  background-image:repeating-linear-gradient(transparent,transparent 31px,rgba(255,133,171,.12) 31px,rgba(255,133,171,.12) 32px);
+  background-size:100% 32px;
+  pointer-events:none;
+}
+
+.letter-inner{position:relative;z-index:1;padding-top:1.2rem}
+
+.letter-stamp{
+  position:absolute;top:1.5rem;right:2rem;
+  width:70px;height:85px;
+  background:var(--petal);
+  border:2px solid var(--blush);
+  border-radius:4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:1.8rem;padding:.3rem;
+  box-shadow:2px 2px 0 var(--blush);
+  transform:rotate(3deg);
+}
+.letter-stamp small{font-size:.5rem;font-weight:800;color:var(--candy);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+.letter-to{
+  font-family:'Pacifico',cursive;
+  font-size:1.7rem;color:var(--deep);
+  margin-bottom:2rem;
+}
+.letter-to span{color:var(--hot)}
+
+.letter-body{
+  font-size:1.05rem;line-height:2.1;
+  color:var(--ink);font-weight:500;
+}
+.letter-body p{margin-bottom:1.4rem}
+.letter-body strong{color:var(--hot);font-weight:800}
+.letter-body em{font-style:italic;color:#8b2252}
+
+.letter-sig{
+  margin-top:2.5rem;text-align:right;
+  font-family:'Pacifico',cursive;
+  font-size:1.5rem;color:var(--hot);
+}
+.letter-sig small{display:block;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--candy);font-weight:700;margin-top:.3rem}
+
+.postscript{
+  margin-top:1.5rem;padding-top:1.5rem;
+  border-top:2px dashed var(--petal);
+  font-size:.88rem;color:var(--ink);opacity:.65;font-weight:600;font-style:italic;
+}
+
+/* ════════════════════════════
+   8. FINAL BIRTHDAY BLAST
+════════════════════════════ */
+.blast-section{
+  min-height:60vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--deep) 0%,#6b0040 50%,var(--deep) 100%);
+}
+
+.blast-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(255,61,120,.25) 0%,transparent 70%);
+  animation:blastPulse 3s ease-in-out infinite;
+}
+@keyframes blastPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+
+.blast-kitty{
+  width:180px;
+  filter:drop-shadow(0 0 40px rgba(255,133,171,.6));
+  animation:kittyGlow 2s ease-in-out infinite alternate;
+  position:relative;z-index:2;margin-bottom:2rem;
+}
+@keyframes kittyGlow{from{filter:drop-shadow(0 0 20px rgba(255,133,171,.4))}to{filter:drop-shadow(0 0 60px rgba(255,133,171,.9))}}
+
+.blast-h{
+  font-family:'Pacifico',cursive;
+  font-size:clamp(2.5rem,7vw,5.5rem);
+  color:white;
+  text-shadow:0 0 40px rgba(255,133,171,.8), 3px 4px 0 rgba(255,61,120,.5);
+  position:relative;z-index:2;
+  animation:pulseTxt 2.5s ease-in-out infinite;
+}
+@keyframes pulseTxt{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+
+.blast-sub{
+  color:rgba(255,255,255,.8);font-size:1.15rem;font-weight:600;
+  margin-top:1rem;position:relative;z-index:2;
+  letter-spacing:.04em;
+}
+
+.emoji-rain{
+  display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;
+  margin-top:2.5rem;position:relative;z-index:2;
+  font-size:2rem;
+  animation:emojiSway 3s ease-in-out infinite;
+}
+@keyframes emojiSway{0%,100%{letter-spacing:.8rem}50%{letter-spacing:1.6rem}}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--deep);
+  color:rgba(255,255,255,.5);
+  text-align:center;padding:2.5rem;
+  font-size:.85rem;font-weight:600;letter-spacing:.04em;
+  z-index:1;position:relative;
+}
+footer span{color:var(--candy)}
+
+/* ─── FLOATING HEARTS cursor burst ─── */
+.burst-heart{
+  position:fixed;pointer-events:none;z-index:9998;
+  font-size:1.2rem;
+  animation:burstFly .8s ease forwards;
+}
+@keyframes burstFly{
+  0%{opacity:1;transform:translateY(0) scale(1)}
+  100%{opacity:0;transform:translateY(-80px) scale(.3)}
+}
+
+/* ─── REVEAL ANIMATIONS ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:5rem 5% 4rem;text-align:center}
+  .hero-desc{margin:1.2rem auto 0}
+  .hero-badges{justify-content:center}
+  .hero-right{margin-top:2rem}
+  .sticker-stack{width:320px;height:360px}
+  .ss-main{width:220px}
+  .letter-paper{padding:3rem 2rem}
+  .ld1,.ld2,.ld3,.ld4{display:none}
+}
+@media(max-width:520px){
+  .letter-paper{padding:2.5rem 1.5rem}
+  .big-counter{flex-direction:column;align-items:center}
+  .c-box{min-width:200px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG35.png" alt="Hello Kitty" id="loaderKitty">
+  <p>Loading Ritej's World ✨</p>
+</div>
+
+<canvas id="starfield"></canvas>
+
+<!-- ════════════ 1. HERO ════════════ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">🎀 June 2026 &nbsp;·&nbsp; A very special day</div>
+    <h1>
+      Happy<br>Birthday<br>
+      <span class="name">Ritej!</span>
+    </h1>
+    <p class="hero-desc">
+      Today the universe paused just to celebrate you —
+      the most wonderful, warm, magical person in the world. 🌸
+    </p>
+    <div class="hero-badges">
+      <span class="badge pink">🎀 Cute queen</span>
+      <span class="badge gold">⭐ Hello Kitty fan</span>
+      <span class="badge lilac">💜 Pure magic</span>
+      <span class="badge mint">🌸 Forever loved</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="sticker-stack">
+      <img class="ss-tl" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG22.png" alt="">
+      <img class="ss-tr" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG14.png" alt="">
+      <img class="ss-main" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG37.png" alt="Hello Kitty">
+      <img class="ss-bl" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG3.png" alt="">
+      <img class="ss-br" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG25.png" alt="">
+      <img class="ss-mid" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG20.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>Happy Birthday Ritej</span><span>You are so loved</span><span>Hello Kitty loves you</span>
+    <span>Make a wish</span><span>Today is all yours</span><span>Ritej's special day</span>
+    <span>Happy Birthday Ritej</span><span>You are so loved</span><span>Hello Kitty loves you</span>
+    <span>Make a wish</span><span>Today is all yours</span><span>Ritej's special day</span>
+  </div>
+</div>
+
+<!-- ════════════ 2. MEMORY JAR ════════════ -->
+<section class="jar-section">
+  <div class="sh reveal">
+    <h2>Our little <em>memory jar</em> 🫙</h2>
+    <p>Click each one to open a memory 💕</p>
+  </div>
+
+  <div class="jar-grid reveal">
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">🌅</div>
+        <div class="mc-title">That one morning</div>
+        <div class="mc-text">Some mornings I wake up and the very first thing I think about is you.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">The way you look in the morning light is something I will never forget. Ever. 🌸</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">😂</div>
+        <div class="mc-title">When you laugh too hard</div>
+        <div class="mc-text">Those moments when you laugh until you can't breathe — they're my favorite.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">Your laugh is the most beautiful sound in existence. I could listen to it forever. 💕</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">🎀</div>
+        <div class="mc-title">Your little habits</div>
+        <div class="mc-text">The tiny things you do every day — I notice every single one of them.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">The way you do the smallest things with such care and intention makes me love you even more. ✨</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">🌙</div>
+        <div class="mc-title">Late night talks</div>
+        <div class="mc-text">When the world is quiet and it's just us — those are the moments I treasure most.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">You are the person I want to tell everything to, at 2am, forever. 🌙</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">💪</div>
+        <div class="mc-title">Your strength</div>
+        <div class="mc-text">The way you handle hard things with grace and still come out smiling.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">You are braver and stronger than you know. Watching you is genuinely inspiring. 🔥</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">🍓</div>
+        <div class="mc-title">Your sweet side</div>
+        <div class="mc-text">The way you care about everyone around you — so quietly, so genuinely.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">You carry so much love for others in your heart. The world is lucky to have you. 💖</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">🌺</div>
+        <div class="mc-title">How you make me feel</div>
+        <div class="mc-text">Safe, seen, and like the luckiest person alive. Every single day.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">With you, I feel at home. Like I found the person I was always supposed to find. 🌟</div>
+    </div>
+
+    <div class="memory-card" onclick="this.classList.toggle('flipped')">
+      <div class="mc-front">
+        <div class="mc-icon">🎂</div>
+        <div class="mc-title">This birthday</div>
+        <div class="mc-text">I want this day to feel as wonderful as you make every other day feel.</div>
+        <div class="mc-hint">🖱 tap to open</div>
+      </div>
+      <div class="mc-back">Happy Birthday Ritej. I love you more than all the Hello Kitty stickers in the world. 🎀🎀🎀</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 3. STICKER WALL ════════════ -->
+<section class="wall-section">
+  <div class="sh reveal">
+    <h2 style="font-family:'Pacifico',cursive;font-size:clamp(2rem,4.5vw,3.2rem)">Hello Kitty wall 🎀</h2>
+    <p>Because you deserve a whole gallery, Ritej</p>
+  </div>
+  <div class="masonry reveal" style="margin-top:3rem">
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG3.png" alt="HK 1"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG28.png" alt="HK 2"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG18.png" alt="HK 3"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG14.png" alt="HK 4"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG34.png" alt="HK 5"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG25.png" alt="HK 6"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG45.png" alt="HK 7"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG22.png" alt="HK 8"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG37.png" alt="HK 9"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG20.png" alt="HK 10"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG35.png" alt="HK 11"></div>
+    <div class="masonry-item"><img src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG3.png" alt="HK 12"></div>
+  </div>
+</section>
+
+<!-- ════════════ 4. LOVE COUNTER ════════════ -->
+<section class="counter-section">
+  <div class="counter-inner reveal">
+    <div class="sh">
+      <h2>Send her some love <em>💕</em></h2>
+      <p>Click the button and watch the love grow ✨</p>
+    </div>
+
+    <div class="big-counter">
+      <div class="c-box">
+        <span class="c-num" id="cHugs">0</span>
+        <div class="c-label">🤗 Hugs sent</div>
+      </div>
+      <div class="c-box">
+        <span class="c-num" id="cKisses">0</span>
+        <div class="c-label">💋 Kisses sent</div>
+      </div>
+      <div class="c-box">
+        <span class="c-num" id="cHearts">0</span>
+        <div class="c-label">💖 Hearts sent</div>
+      </div>
+    </div>
+
+    <button class="love-btn" id="loveBtn" onclick="sendLove()">
+      <span class="btn-emoji">💖</span>
+      Send more love to Ritej!
+    </button>
+    <p style="margin-top:1.2rem;font-size:.85rem;font-weight:700;color:var(--hot);opacity:.7" id="loveMsg"></p>
+  </div>
+</section>
+
+<!-- ════════════ 5. POLAROID GALLERY ════════════ -->
+<section class="polaroid-section">
+  <div class="sh reveal" style="text-align:center;margin-bottom:4rem">
+    <h2 style="font-family:'Pacifico',cursive;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--deep)">Pinned with <em style="color:var(--hot);font-style:normal">love</em> 📸</h2>
+    <p style="margin-top:.6rem;font-size:1rem;font-weight:600;opacity:.6">A little gallery just for you</p>
+  </div>
+  <div class="polaroid-row reveal">
+
+    <div class="polaroid">
+      <div class="pol-tape"></div>
+      <img class="pol-img" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG35.png" alt="HK">
+      <div class="pol-label">Always iconic ✨</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="pol-tape"></div>
+      <img class="pol-img" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG28.png" alt="HK">
+      <div class="pol-label">Standing tall 🌟</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="pol-tape"></div>
+      <img class="pol-img" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG34.png" alt="HK">
+      <div class="pol-label">Pure joy 🎉</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="pol-tape"></div>
+      <img class="pol-img" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG37.png" alt="HK">
+      <div class="pol-label">Ritej's fave 💕</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="pol-tape"></div>
+      <img class="pol-img" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG45.png" alt="HK">
+      <div class="pol-label">Kawaii 🌸</div>
+    </div>
+
+    <div class="polaroid">
+      <div class="pol-tape"></div>
+      <img class="pol-img" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG22.png" alt="HK">
+      <div class="pol-label">Sending love 🎀</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════ 6. SCRATCH CARD WISH ════════════ -->
+<section class="wish-section">
+  <div class="wish-inner reveal">
+    <div class="sh">
+      <h2 style="font-family:'Pacifico',cursive;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--deep)">
+        Scratch your <em style="color:var(--hot);font-style:normal">birthday wish!</em>
+      </h2>
+      <p style="margin-top:.6rem;font-size:1rem;font-weight:600;opacity:.6">Scratch the card below to reveal your wish 🌟</p>
+    </div>
+
+    <div class="scratch-box" id="scratchBox">
+      <div class="scratch-bg" id="scratchReveal">
+        🌟 Your wish: May this year bring you all the love, joy, adventure, and Hello Kitty you can handle! 🎀
+      </div>
+      <canvas id="scratchCanvas" width="300" height="220"></canvas>
+    </div>
+    <p class="scratch-hint">← scratch here →</p>
+    <button onclick="resetScratch()" style="margin-top:1.2rem;background:none;border:2px solid var(--hot);color:var(--hot);padding:.5rem 1.4rem;border-radius:99px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.85rem">Reset card 🔄</button>
+  </div>
+</section>
+
+<!-- ════════════ 7. THE LETTER ════════════ -->
+<section class="letter-section">
+  <div class="sh reveal" style="text-align:center;margin-bottom:4rem">
+    <h2 style="font-family:'Pacifico',cursive;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--deep)">A letter <em style="color:var(--hot);font-style:normal">from the heart</em> 💌</h2>
+    <p style="margin-top:.6rem;font-size:1rem;font-weight:600;opacity:.6">Only for you, Ritej</p>
+  </div>
+
+  <div class="letter-wrap reveal">
+    <img class="letter-deco ld1" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG22.png" alt="">
+    <img class="letter-deco ld2" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG14.png" alt="">
+    <img class="letter-deco ld3" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG3.png" alt="">
+    <img class="letter-deco ld4" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG20.png" alt="">
+
+    <div class="letter-paper">
+      <div class="letter-stamp">
+        🎀<small>LOVE</small>
+      </div>
+
+      <div class="letter-inner">
+        <div class="letter-to">To my dearest <span>Ritej,</span></div>
+
+        <div class="letter-body">
+          <p>
+            Happy Birthday, my love. Today is <strong>your day</strong> — a full 24 hours that belong entirely to you, and I want every second of it to feel like the warmth you bring into my life every single day.
+          </p>
+          <p>
+            I've been thinking about how to put into words what it means to have you in my life, and I keep running out of them. Because the truth is, <em>you cannot be described easily</em>. You are the kind of person that people write songs about, paint portraits of, and dream of meeting. And somehow — somehow — I got to be the one who knows you up close.
+          </p>
+          <p>
+            I love the way you see the world. The way something small and sweet — a sticker, a bow, a little Hello Kitty face — can light you up entirely. I love that about you. Your joy is <strong>completely genuine</strong>, and it makes everything around you feel more alive.
+          </p>
+          <p>
+            I love how brave you are, even when you don't think you are. I love your softness and your strength in equal measure. I love that you carry kindness like a quiet superpower, and that you give it away freely to everyone who crosses your path.
+          </p>
+          <p>
+            Most of all, I love that <em>you are mine</em>, and I am yours. That we found each other in this enormous, overwhelming world. That when everything else is noisy and confusing, <strong>you are my home</strong>.
+          </p>
+          <p>
+            On this birthday, I wish you everything your heart desires. I wish you adventures, peace, laughter that hurts your stomach, and nights so full of warmth and love that you fall asleep smiling. I wish you every good thing. Because you, Ritej, <strong>deserve every single one of them</strong>.
+          </p>
+        </div>
+
+        <div class="letter-sig">
+          Yours forever, with all my heart 💕
+          <small>Happy Birthday Ritej 🎀✨ I love you.</small>
+        </div>
+
+        <div class="postscript">
+          P.S. — Hello Kitty also says Happy Birthday. She has very good taste in people. 🌸
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ 8. BIRTHDAY BLAST ════════════ -->
+<div class="blast-section">
+  <img class="blast-kitty" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG35.png" alt="Hello Kitty">
+  <h2 class="blast-h">🎉 Happy Birthday Ritej! 🎉</h2>
+  <p class="blast-sub">May this year be your most magical, beautiful, love-filled one yet ✨</p>
+  <div class="emoji-rain">🎀 🌸 💕 ✨ 🎂 💫 🌺 🎁 🎊 💖 ⭐ 🍓</div>
+</div>
+
+<footer>
+  <p>Crafted with every bit of love &nbsp;·&nbsp; Just for <span>Ritej</span> &nbsp;·&nbsp; <span>💖</span> Happy Birthday</p>
+</footer>
+
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+/* ─── LOADER ─── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 1400);
+});
+
+/* ─── STARFIELD ─── */
+(function(){
+  const c = document.getElementById('starfield');
+  const ctx = c.getContext('2d');
+  let W, H, stars = [];
+  const EMOJIS = ['🌸','💕','🎀','✨','⭐','💫','🌺','🍓','💖'];
+
+  function resize(){
+    W = c.width = window.innerWidth;
+    H = c.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Star {
+    constructor(){ this.reset(true); }
+    reset(initial){
+      this.x = Math.random() * W;
+      this.y = initial ? Math.random() * H : H + 30;
+      this.vy = -(0.3 + Math.random() * 0.6);
+      this.vx = (Math.random()-.5) * 0.4;
+      this.size = 10 + Math.random() * 12;
+      this.alpha = 0.1 + Math.random() * 0.35;
+      this.emoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+      this.rot = Math.random() * Math.PI * 2;
+      this.rotV = (Math.random()-.5) * 0.025;
+      this.life = 0;
+      this.maxLife = 200 + Math.random() * 200;
+    }
+    tick(){
+      this.x += this.vx; this.y += this.vy;
+      this.rot += this.rotV; this.life++;
+      if(this.y < -40 || this.life > this.maxLife) this.reset();
+    }
+    draw(){
+      ctx.save();
+      ctx.globalAlpha = this.alpha * Math.min(1,(this.maxLife - this.life)/40);
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rot);
+      ctx.font = `${this.size}px serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(this.emoji, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  for(let i=0;i<50;i++) stars.push(new Star());
+  (function loop(){ ctx.clearRect(0,0,W,H); stars.forEach(s=>{s.tick();s.draw();}); requestAnimationFrame(loop); })();
+})();
+
+/* ─── CURSOR HEARTS ─── */
+let lastBurst = 0;
+document.addEventListener('mousemove', e => {
+  const now = Date.now();
+  if(now - lastBurst < 120) return;
+  lastBurst = now;
+  if(Math.random() > .35) return;
+  const el = document.createElement('div');
+  el.className = 'burst-heart';
+  const HEARTS = ['💕','🌸','✨','🎀','💖','⭐'];
+  el.textContent = HEARTS[Math.floor(Math.random()*HEARTS.length)];
+  el.style.left = (e.clientX - 8) + 'px';
+  el.style.top  = (e.clientY - 8) + 'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 900);
+});
+
+/* ─── LOVE COUNTER ─── */
+const msgs = [
+  "Ritej is smiling right now 🌸","Every click = one more hug ✨",
+  "The love meter is overflowing 💕","She deserves all of this 🎀",
+  "Keep going! She loves it 💖","You really love her don't you 🥹",
+  "Ritej + love = everything 🌺","Hello Kitty approves ✅🎀",
+  "Infinite love for an infinite person 💫","This is beautiful 😭💕"
+];
+let hugs=0,kisses=0,hearts=0,clicks=0;
+function sendLove(){
+  clicks++;
+  const r = Math.random();
+  let id, num;
+  if(r<.33){id='cHugs';hugs++;num=hugs;}
+  else if(r<.66){id='cKisses';kisses++;num=kisses;}
+  else{id='cHearts';hearts++;num=hearts;}
+  const el = document.getElementById(id);
+  el.textContent = num;
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+  const msgEl = document.getElementById('loveMsg');
+  msgEl.textContent = msgs[Math.min(clicks-1, msgs.length-1)];
+
+  // burst confetti from button
+  const btn = document.getElementById('loveBtn');
+  const rect = btn.getBoundingClientRect();
+  for(let i=0;i<6;i++){
+    const el2 = document.createElement('div');
+    el2.className='burst-heart';
+    el2.textContent=['💕','🌸','🎀','✨','💖'][Math.floor(Math.random()*5)];
+    el2.style.left=(rect.left+rect.width/2+((Math.random()-.5)*80))+'px';
+    el2.style.top=(rect.top+window.scrollY)+'px';
+    document.body.appendChild(el2);
+    setTimeout(()=>el2.remove(),900);
+  }
+}
+
+/* ─── SCRATCH CARD ─── */
+let scratchCtx, isDrawing = false;
+function initScratch(){
+  const canvas = document.getElementById('scratchCanvas');
+  scratchCtx = canvas.getContext('2d');
+  // Fill with shiny overlay
+  const grad = scratchCtx.createLinearGradient(0,0,300,220);
+  grad.addColorStop(0,'#ff3d78');
+  grad.addColorStop(.3,'#ff85ab');
+  grad.addColorStop(.6,'#ff3d78');
+  grad.addColorStop(1,'#c2185b');
+  scratchCtx.fillStyle = grad;
+  scratchCtx.fillRect(0,0,300,220);
+  // overlay text
+  scratchCtx.fillStyle='rgba(255,255,255,.15)';
+  for(let i=0;i<12;i++){
+    scratchCtx.font='18px serif';
+    scratchCtx.fillText('🎀',Math.random()*260+10,Math.random()*190+15);
+  }
+  scratchCtx.fillStyle='white';
+  scratchCtx.font='bold 15px DM Sans, sans-serif';
+  scratchCtx.textAlign='center';
+  scratchCtx.fillText('✨ Scratch to reveal your wish! ✨',150,110);
+
+  canvas.addEventListener('mousedown', e=>{isDrawing=true; scratch(e,canvas)});
+  canvas.addEventListener('mousemove', e=>{if(isDrawing) scratch(e,canvas)});
+  canvas.addEventListener('mouseup', ()=>isDrawing=false);
+  canvas.addEventListener('touchstart', e=>{isDrawing=true; scratchTouch(e,canvas)},{passive:true});
+  canvas.addEventListener('touchmove', e=>{if(isDrawing) scratchTouch(e,canvas)},{passive:true});
+  canvas.addEventListener('touchend', ()=>isDrawing=false);
+}
+
+function scratch(e, canvas){
+  const rect = canvas.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+  scratchCtx.globalCompositeOperation='destination-out';
+  scratchCtx.beginPath();
+  scratchCtx.arc(x,y,28,0,Math.PI*2);
+  scratchCtx.fill();
+}
+function scratchTouch(e, canvas){
+  const t = e.touches[0];
+  scratch({clientX:t.clientX,clientY:t.clientY}, canvas);
+}
+function resetScratch(){
+  scratchCtx.globalCompositeOperation='source-over';
+  initScratch();
+}
+
+/* ─── SCROLL REVEAL ─── */
+const revEls = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revObs.unobserve(e.target); }});
+},{threshold:.12});
+revEls.forEach(el=>revObs.observe(el));
+
+/* ─── INIT ─── */
+window.addEventListener('DOMContentLoaded', initScratch);
+
+/* ─── IMAGE ERROR FALLBACK ─── */
+document.querySelectorAll('img').forEach(img=>{
+  img.addEventListener('error',()=>{ img.style.opacity='0'; });
+});
+</script>
+</body>
+</html>
